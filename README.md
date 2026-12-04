@@ -62,6 +62,8 @@ Point an MCP client at the gateway. The default profile runs enterprise mode, so
 
 The curated tool group is `http://<lab-host>:8080/v0/groups/integration/mcp`. In development mode (`LAB_DEV_MODE=true`) drop the `Authorization` header.
 
+The [labctl live parity harness](tools/labctl/README.md#live-parity-harness) compares CLI and Python client results on both routes.
+
 Ask **labinfo** for `endpoints_list` (web/REST URLs) and `connections_list` (protocol client config) before you spelunk.
 
 Full walkthrough: [Quick start](https://hilather.github.io/mcp-integration-lab/start.html) · [docs/guides/quickstart.md](docs/guides/quickstart.md)
@@ -181,7 +183,7 @@ Configuration reference with every variable and a working snippet for each servi
 
 ## Everyday commands
 
-`make` targets are thin wrappers over `cmd/mcplab`.
+Lifecycle `make` targets wrap `cmd/mcplab`, and the `test-labctl*` targets run `python3` directly.
 
 | Command | What it does |
 | --- | --- |
@@ -194,6 +196,7 @@ Configuration reference with every variable and a working snippet for each servi
 | `make smoke` | End-to-end scenario through the gateway (dev mode also asserts catalog values on the wire) |
 | `make creds` | Print the shareable credentials sheet (dev mode only) |
 | `make test` | `go vet` + unit/regression tests for the CLI |
+| `make test-labctl-live` | Check parity on a running gateway you provide. Runs separately from `make test`. |
 
 `APP` is one of `labdns`, `maildev`, `nfs`, `labinfo`, `mcpjungle`, `labldap`,
 `labtacacs`, `labmitm`, `labgraph`, `labntp`, `labsso`. Use this after editing that service's YAML or bumping its image.

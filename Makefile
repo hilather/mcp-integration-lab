@@ -1,9 +1,9 @@
-# MCP Integration Lab — thin wrappers over the mcplab CLI (cmd/mcplab).
+# MCP Integration Lab — lifecycle targets wrap cmd/mcplab and test-labctl* targets run Python.
 # Select a profile with: make up PROFILE=<name>   (directories under profiles/)
 SHELL := /bin/bash
 export PROFILE
 
-.PHONY: help up down reset register preflight smoke vendor secrets creds fixtures reload labldap-up labldap-down labtacacs-up labtacacs-down test test-labctl
+.PHONY: help up down reset register preflight smoke vendor secrets creds fixtures reload labldap-up labldap-down labtacacs-up labtacacs-down test test-labctl test-labctl-live
 
 help:
 	@go run ./cmd/mcplab 2>&1 || true
@@ -61,6 +61,12 @@ test:
 	go vet ./...
 	go test ./...
 
-# Stdlib Python stub tests for tools/labctl (not part of `make test`).
+# Offline stdlib Python tests for tools/labctl (not part of `make test`).
 test-labctl:
 	python3 tools/labctl/test_labctl.py
+	python3 tools/labctl/test_labctl_parity.py
+
+test-labctl-live:
+	@$(if $(filter undefined,$(origin ENDPOINT)),,$(error ENDPOINT is not read; set LABCTL_ENDPOINT in the environment))
+	@$(if $(filter-out undefined environment,$(origin LABCTL_ENDPOINT)),$(error set LABCTL_ENDPOINT in the environment, not on the make command line))
+	@python3 tools/labctl/labctl_parity.py --endpoint="$$LABCTL_ENDPOINT"
