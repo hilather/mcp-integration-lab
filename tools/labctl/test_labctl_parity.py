@@ -35,6 +35,16 @@ STATUS = re.compile(
 DROP = object()
 
 
+def child_env(**explicit):
+    env = {}
+    if os.name == "nt":
+        for key in ("SYSTEMROOT", "WINDIR"):
+            if key in os.environ:
+                env[key] = os.environ[key]
+    env.update(explicit)
+    return env
+
+
 def percent(text):
     return "".join("%%%02X" % byte for byte in text.encode("utf-8"))
 
@@ -546,7 +556,7 @@ class ParityTests(unittest.TestCase):
 
     def test_t11c_latin1_token_in_ascii_locale(self):
         # -I and -E ignore PYTHONUTF8. Probe the same environment and flags as the harness.
-        env = {"LC_ALL": "C", "PYTHONUTF8": "0", "PYTHONCOERCECLOCALE": "0"}
+        env = child_env(LC_ALL="C", PYTHONUTF8="0", PYTHONCOERCECLOCALE="0")
         executable = [sys.executable, "-S", "-B", "-c"]
         probe = subprocess.check_output(executable + [
             "import locale, sys; print(sys.flags.utf8_mode); print(locale.getpreferredencoding(False))"
@@ -603,7 +613,7 @@ class ParityTests(unittest.TestCase):
         with gateway() as fake:
             for endpoint, code in ((fake.url(), 0), (fake.url("/m cp/mcp"), 2)):
                 child = subprocess.run([sys.executable, "-I", "-S", "-B", str(SCRIPT),
-                                        "--endpoint=" + endpoint], env={"LABCTL_TOKEN": SENTINEL},
+                                        "--endpoint=" + endpoint], env=child_env(LABCTL_TOKEN=SENTINEL),
                                        capture_output=True, timeout=10)
                 records, status = self.assert_output(child.returncode, child.stdout.decode("ascii"),
                                                      child.stderr.decode("ascii"), (SENTINEL,))
@@ -845,7 +855,7 @@ class ParityTests(unittest.TestCase):
         os.close(read_fd)
         try:
             child = subprocess.run([sys.executable, "-I", "-S", "-B", str(SCRIPT)],
-                                   env={}, stdout=write_fd, stderr=subprocess.PIPE, timeout=10)
+                                   env=child_env(), stdout=write_fd, stderr=subprocess.PIPE, timeout=10)
         finally:
             os.close(write_fd)
         self.assert_output(child.returncode, "", child.stderr.decode("ascii"), ())
