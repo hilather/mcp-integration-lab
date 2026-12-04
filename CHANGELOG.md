@@ -7,6 +7,10 @@ changes since the previous one (AGENTS.md rule 13).
 
 ## [Unreleased]
 
+### Added
+
+- The labctl live parity harness and `make test-labctl-live` compare CLI and Python client results on a caller-provided gateway and its group route.
+
 ### Changed
 
 - `github.com/mark3labs/mcp-go` v0.58.0 → v1.6.0 for GO-2026-6911 (SSRF

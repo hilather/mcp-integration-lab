@@ -49,7 +49,7 @@ Or use the stdlib CLI. The default (enterprise) profile needs a client token fro
 python3 tools/labctl/labctl.py --url http://127.0.0.1:8080/mcp --token-file secrets/mcp-client-token tools
 ```
 
-See [`tools/labctl/README.md`](../../tools/labctl/README.md).
+See [`tools/labctl/README.md`](../../tools/labctl/README.md) for client options and the live parity harness.
 
 ## Hit a data plane
 

@@ -43,6 +43,8 @@ jobs:
           python-version: ${{ matrix.python-version }}
       - name: labctl stub tests
         run: python tools/labctl/test_labctl.py
+      - name: labctl offline parity tests
+        run: python tools/labctl/test_labctl_parity.py
 
   smoke-dev:
     needs: test
