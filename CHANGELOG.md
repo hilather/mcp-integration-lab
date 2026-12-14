@@ -7,12 +7,62 @@ changes since the previous one (AGENTS.md rule 13).
 
 ## [Unreleased]
 
+## [0.14.0] - 2026-12-14
+
 ### Added
 
+- labctl slice A (#48): a stdlib-only MCPJungle streamable-HTTP client
+  under `tools/labctl` (`labctl.py`, `test_labctl.py`). The `labctl-unit`
+  CI matrix runs that test on ubuntu-24.04, macos-latest and
+  windows-latest with Python 3.8. `make test-labctl` runs the same stub
+  tests. `docs/guides/quickstart.md` and `tools/labctl/README.md`
+  document the client. Slice B (#50) adds the endpoint-only live parity
+  harness (next bullet).
 - The labctl live parity harness and `make test-labctl-live` compare CLI and Python client results on a caller-provided gateway and its group route.
 
 ### Changed
 
+- Vendor pins move to the 2026-12-14 tags. Each checkout is the
+  release tag, not a SHA; tag commits checked with `git ls-remote`:
+  LabDNS **v1.5.3** (was v1.5.1; `bc7a839374d715e649c16da9c3d7ea44332e476d`),
+  LabLDAP **v0.7.3** (was v0.7.2; `739ff2b19b2a07b96beface85aff2871933575e2`),
+  TacLab **v1.6.6** (was v1.6.4, superseding the v1.6.4 bullet below;
+  `937cd01d7a8f054a85f5f629256a42e5db844b73`),
+  LabMITM **v1.7.5** (was v1.7.4; `16b51ef3bb955b07a5163dd2db57e69d24cb9cba`),
+  LabNTP **v1.0.0-rc.6** (was v1.0.0-rc.5;
+  `98006753fca5abc3a901e6981f67a98743ad6eeb`),
+  and LabSSO **v1.0.0-rc.7** (was v1.0.0-rc.6;
+  `9d37b7db95ea8be6170abe41bab01d8700fb0a93`).
+  LabMail stays **v1.0.0-rc.6**. LabLDAP v0.7.3, LabMITM v1.7.5, LabNTP
+  v1.0.0-rc.6 and LabSSO v1.0.0-rc.7 are toolchain-only patches (Go
+  1.26.10 → 1.26.11). LabLDAP: no behavior change and no
+  directory-revision change. LabMITM, LabNTP and LabSSO: no behavior,
+  API, MCP or configuration change (LabMITM also no UI change). LabDNS
+  v1.5.3 spans v1.5.1 → v1.5.2 → v1.5.3 (this lab skipped v1.5.2).
+  v1.5.2 is Go 1.26.11, `actions/setup-go` 7.1.0, operator-console
+  `react-router` 7.18.2 → 7.18.7 (fixes GHSA-2rq8-3rm6-2w8f,
+  GHSA-qhgm-jj2j-75wj and GHSA-x8j4-g9rr-8j87, high, and three moderate;
+  see the v1.5.2 notes), and a CI pipefail fix for `make | tee` steps.
+  v1.5.2: no DNS, chaos, API or configuration change. v1.5.3 is
+  `actions/setup-node` 7.2.0, `miekg/dns` 1.1.74, go-sdk 1.8.0 → 1.9.0 →
+  1.9.1 with the SSE keep-alive disabled to keep 1.8 behavior, and Go
+  1.26.12. v1.5.3: DNS, chaos and REST behavior unchanged from v1.5.2;
+  no MCP-tool or configuration change. TacLab v1.6.6 spans v1.6.4 →
+  v1.6.5 → v1.6.6 (this lab skipped v1.6.5). v1.6.5 is the operator-UI
+  fix so API token creation omits `Idempotency-Key` (#170, fixes #169),
+  Go 1.26.11, `golang.org/x/crypto` 0.59.0, and UI, test-tooling and CI
+  action refreshes including `react-router-dom` 7.18.7. v1.6.5 notes:
+  no TACACS+, RADIUS, REST, MCP or configuration change; the token
+  create fix is the only intended behavior change. v1.6.6 is MCP Go SDK
+  1.9.0, with TacLab keeping literal `Mcp-Name` comparison (HTTP 400 /
+  -32020 for base64 aliases), `golang.org/x/crypto` 0.60.0,
+  `actions/setup-node` 7.2.0, Go 1.26.12 and UI refreshes. No TACACS+,
+  RADIUS, REST or configuration change is intended; RADIUS
+  `conformance_status` stays `partial`. The lab itself builds with
+  go1.26.12 (#51) regardless of the vendored tags' toolchains. `make up`
+  and smoke exercise these pins in CI. The lab edits are the version
+  strings only. go-lab-controlkit, go-jenkins-mcp and mount-wrapper are
+  not pinned here; netconf, snmp and syslog stay unpinned.
 - Go toolchain 1.26.11 → 1.26.12 (`go.mod` `toolchain go1.26.12`, CI
   `setup-go` `go-version: "1.26.12"` in the test and smoke-dev jobs, and
   labgraph and labinfo build images `golang:1.26.12-alpine`);
