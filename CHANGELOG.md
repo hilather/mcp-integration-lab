@@ -13,6 +13,12 @@ changes since the previous one (AGENTS.md rule 13).
 
 ### Changed
 
+- Go toolchain 1.26.11 → 1.26.12 (`go.mod` `toolchain go1.26.12`, CI
+  `setup-go` `go-version: "1.26.12"` in the test and smoke-dev jobs, and
+  labgraph and labinfo build images `golang:1.26.12-alpine`);
+  go1.26.12 fixes the Go standard library advisories GO-2026-7052,
+  GO-2026-7051, GO-2026-7049 and GO-2026-7037 (net/http) and GO-2026-7039
+  (mime/multipart).
 - `github.com/mark3labs/mcp-go` v0.58.0 → v1.6.0 for GO-2026-6911 (SSRF
   and credential leak through cross-origin redirects in the SDK's
   default HTTP clients). v1.6.0 is the first tag that contains the fix
