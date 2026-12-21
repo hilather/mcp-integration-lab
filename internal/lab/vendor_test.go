@@ -15,8 +15,8 @@ func TestVendorPinsLatestReleases(t *testing.T) {
 	if got["third_party/go-lab-ldap-mcp"] != "v0.7.3" {
 		t.Fatalf("labldap pin = %q, want v0.7.3", got["third_party/go-lab-ldap-mcp"])
 	}
-	if got["third_party/go-lab-tacacs-mcp"] != "v1.6.6" {
-		t.Fatalf("taclab pin = %q, want v1.6.6", got["third_party/go-lab-tacacs-mcp"])
+	if got["third_party/go-lab-tacacs-mcp"] != "v1.6.7" {
+		t.Fatalf("taclab pin = %q, want v1.6.7", got["third_party/go-lab-tacacs-mcp"])
 	}
 	if got["third_party/go-lab-dns"] != "v1.5.3" {
 		t.Fatalf("labdns pin = %q, want v1.5.3", got["third_party/go-lab-dns"])

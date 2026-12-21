@@ -7,6 +7,27 @@ changes since the previous one (AGENTS.md rule 13).
 
 ## [Unreleased]
 
+## [0.14.1] - 2026-12-21
+
+### Changed
+
+- Vendor pin: TacLab **v1.6.7** (was v1.6.6). Checkout is the release tag,
+  not a SHA. Tag at `ecbc15e8efae876d44aa560e56521eb4a359689a`. v1.6.7 is
+  Dependabot dependency refreshes only (go-lab-tacacs-mcp #200–#207):
+  MCP Go SDK 1.9.0 → 1.9.1, `golang.org/x/text` 0.44.0 → 0.45.0,
+  `golang.org/x/crypto` 0.60.0 → 0.61.0 (indirect `golang.org/x/sys`
+  0.50.0 → 0.51.0), and operator UI and its test tooling
+  (`@tanstack/react-query` 5.108.7, `@testing-library/user-event`
+  14.6.15, `vite` 8.4.3, `jsdom` 31.3.0, `typescript-eslint` 8.75.0).
+  No TACACS+, RADIUS, REST, MCP or configuration change is intended;
+  RADIUS `conformance_status` stays `partial`. `git diff v1.6.6 v1.6.7`
+  touches only `CHANGELOG.md`, `go.mod`, `go.sum`, `web/package.json`
+  and `web/package-lock.json`. LabMail (`go-lab-maildev`) stays
+  **v1.0.0-rc.6** as in v0.14.0; LabDNS, LabLDAP, LabMITM, LabNTP and
+  LabSSO pins are unchanged. go-lab-netconf, go-lab-snmp and
+  go-lab-syslog stay unpinned. The only lab edits are the version
+  strings and this CHANGELOG entry.
+
 ## [0.14.0] - 2026-12-14
 
 ### Added
